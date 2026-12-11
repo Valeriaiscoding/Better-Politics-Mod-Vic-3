@@ -40,8 +40,6 @@ INJECT:law_secret_police = {
 
 	modifier = {
 		country_officers_pol_str_mult = -0.25
-
-		country_institution_home_affairs_max_investment_add = 2
 		country_institution_culture_max_investment_add = 2
 	}
 	
@@ -53,9 +51,6 @@ INJECT:law_secret_police = {
 }
 
 INJECT:law_guaranteed_liberties = {
-	modifier = {
-		country_institution_home_affairs_max_investment_add = 2
-	}
 	
 	institution_modifier = {
 		state_loyalists_from_political_movements_mult = -0.05

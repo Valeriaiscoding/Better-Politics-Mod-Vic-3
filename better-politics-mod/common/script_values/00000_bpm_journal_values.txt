@@ -1449,8 +1449,8 @@ bpm_je_christian_democrat_economy_rate = { # bpm_country_fraction_below_expected
 				}
 				subtract = {
 					value = average_sol
-					divide = 20
 					subtract = 15
+					divide = 20
 					multiply = 3
 					min = 0.0
 				}

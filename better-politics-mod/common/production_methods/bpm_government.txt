@@ -4,6 +4,12 @@
 	}
 }
 
+INJECT:pm_religious_academia = {
+  disallowing_laws = {
+		law_total_separation_upgraded
+	}
+}
+
 INJECT:pm_secular_bureaucrats = {
    disallowing_laws = {
     law_millet_system

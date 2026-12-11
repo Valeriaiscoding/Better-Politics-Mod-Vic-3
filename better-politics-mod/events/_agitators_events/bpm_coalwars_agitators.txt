@@ -22,19 +22,28 @@ bpm_coal_wars_agitators.1 = {
             has_global_variable = has_bpm_coal_wars_leaders_west_virginia
         }
         game_date > 1865.1.1 # Avoid this happening too abnormally early.
+        empty_agitator_slots >= 1
     }
     immediate = {
         set_global_variable = has_bpm_coal_wars_leaders_west_virginia
         if = {
             limit = {
-                game_date > 2008.9.18
+                game_date <= 1930.11.30
+            }
+            create_character = {
+                template = usa_mary_harris_jones_character_template
+            }
+        }
+        if = {
+            limit = {
+                game_date >= 1901.9.18
+                game_date < 1955.1.1
+                empty_agitator_slots >= 1
             }
             create_character = {
                 template = usa_william_h_blizzard_character_template
             }
         }
-        create_character = {
-			template = usa_mary_harris_jones_character_template
-		}
+        
     }
 }

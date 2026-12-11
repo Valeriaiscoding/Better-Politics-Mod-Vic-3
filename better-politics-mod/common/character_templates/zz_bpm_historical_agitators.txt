@@ -1503,6 +1503,7 @@ usa_mary_harris_jones_character_template = {
     ideology = ideology_pacifist
     birth_date = 1837.8.1
     traits = { cautious charismatic persistent }
+    home_region = STATE_MUNSTER
 }
 usa_william_h_blizzard_character_template = {
     first_name = William
@@ -1515,6 +1516,30 @@ usa_william_h_blizzard_character_template = {
     ideology = ideology_state_socialist
     birth_date = 1892.9.18
     traits = { firebrand brave direct }
+    home_region = STATE_WEST_VIRGINIA
+    agitator_usage = {
+        country_trigger = {
+            has_global_variable = has_bpm_coal_wars_leaders_west_virginia
+            any_scope_state = {
+                OR = {
+                    state_region = s:STATE_WEST_VIRGINIA
+                    state_region = s:STATE_VIRGINIA
+                }
+                is_incorporated = yes
+                any_scope_building = {
+                    is_building_type = building_coal_mine
+                    level >= 6
+                }
+            }
+        }
+        interest_group_trigger = {
+            bpm_ig_is_marginal = no
+            is_interest_group_type = ig_trade_unions
+        }
+        earliest_usage_date = 1901.9.18
+        latest_usage_date = 1955.1.1 # year of retierment
+        chance = 75
+    }
 }
 REPLACE:agitator_karl_marx = { # Normal Marx
     first_name = Karl_Heinrich

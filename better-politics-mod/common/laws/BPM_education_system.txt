@@ -1,7 +1,6 @@
 ﻿INJECT:law_religious_schools = {
-	institution_modifier = {
-		interest_group_ig_devout_pol_str_mult = -0.1
-		country_clergymen_pol_str_mult = 0.1
+	disallowing_laws = {
+		law_total_separation_upgraded
 	}
 }
 
@@ -13,6 +12,6 @@ INJECT:law_private_schools = {
 
 INJECT:law_public_schools = {
 	institution_modifier = {
-		country_bureaucrats_pol_str_mult = 0.1
+		country_bureaucrats_pol_str_add = 2.5
 	}
 }

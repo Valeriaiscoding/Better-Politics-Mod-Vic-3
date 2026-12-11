@@ -258,6 +258,7 @@ REPLACE:law_slave_trade = {
 	disallowing_laws = {
 		law_cultural_exclusion
 		law_multicultural
+		law_multicultural_upgraded
 		law_council_republic
 	}
 	
@@ -287,6 +288,7 @@ REPLACE:law_slave_trade = {
 	
 	modifier = {
 		country_aristocrats_pol_str_mult = 0.6
+		country_influence_mult = -0.25 #Balance for all the economic benefits coming with slavery PMs
 	}
 	
 	ai_will_do = {
@@ -377,6 +379,7 @@ REPLACE:law_legacy_slavery = {
 	
 	modifier = {
 		country_aristocrats_pol_str_mult = 0.4
+		country_influence_mult = -0.10
 	}
 
 	ai_enact_weight_modifier = { 

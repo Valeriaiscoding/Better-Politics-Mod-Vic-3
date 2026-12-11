@@ -136,6 +136,10 @@ REPLACE:law_protected_speech = {
 		state_pop_pol_str_add = 0.1
 		country_leverage_resistance_mult = -0.25
 		country_support_separatism_resistance_mult = -0.25
+		country_war_support_battles_increase_mult = 0.3
+		country_war_support_battles_decrease_mult = 0.3
+		country_war_support_casualties_mult = 0.2
+		country_academics_pol_str_add = 10
 		country_populist_movement_support_add = 0.05
 	}
 

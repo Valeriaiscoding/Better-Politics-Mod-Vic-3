@@ -360,13 +360,13 @@ je_bpm_christian_or_democrat = {
 				value = 0
 			}
 			if = {
-				limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.008 } }
+				limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.008 } }
 				if = {
-					limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.01 } }
+					limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.01 } }
 					set_variable = { name = bpm_aristocrat_population_yandev_var value = 0.1 }
 				}
 				else_if = {
-					limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.009 } }
+					limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.009 } }
 					set_variable = { name = bpm_aristocrat_population_yandev_var value = 0.09 }
 				}
 				else = {
@@ -374,13 +374,13 @@ je_bpm_christian_or_democrat = {
 				}
 			}
 			else_if = {
-				limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.005 } }
+				limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.005 } }
 				if = {
-					limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.007 } }
+					limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.007 } }
 					set_variable = { name = bpm_aristocrat_population_yandev_var value = 0.07 }
 				}
 				else_if = {
-					limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.006 } }
+					limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.006 } }
 					set_variable = { name = bpm_aristocrat_population_yandev_var value = 0.06 }
 				}
 				else = {
@@ -388,9 +388,9 @@ je_bpm_christian_or_democrat = {
 				}
 			}
 			else_if = {
-				limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.003 } }
+				limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.003 } }
 				if = {
-					limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.004 } }
+					limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.004 } }
 					set_variable = { name = bpm_aristocrat_population_yandev_var value = 0.04 }
 				}
 				else = {
@@ -399,11 +399,11 @@ je_bpm_christian_or_democrat = {
 			}
 			else = {
 				if = {
-					limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.002 } }
+					limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.002 } }
 					set_variable = { name = bpm_aristocrat_population_yandev_var value = 0.02 }
 				}
 				else_if = {
-					limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.001 } }
+					limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.001 } }
 					set_variable = { name = bpm_aristocrat_population_yandev_var value = 0.01 }
 				}
 			}
@@ -581,13 +581,13 @@ je_bpm_christian_or_democrat = {
 				value = 0
 			}
 			if = {
-				limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.008 } }
+				limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.008 } }
 				if = {
-					limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.01 } }
+					limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.01 } }
 					set_variable = { name = bpm_aristocrat_population_yandev_var value = 0.1 }
 				}
 				else_if = {
-					limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.009 } }
+					limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.009 } }
 					set_variable = { name = bpm_aristocrat_population_yandev_var value = 0.09 }
 				}
 				else = {
@@ -595,13 +595,13 @@ je_bpm_christian_or_democrat = {
 				}
 			}
 			else_if = {
-				limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.005 } }
+				limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.005 } }
 				if = {
-					limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.007 } }
+					limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.007 } }
 					set_variable = { name = bpm_aristocrat_population_yandev_var value = 0.07 }
 				}
 				else_if = {
-					limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.006 } }
+					limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.006 } }
 					set_variable = { name = bpm_aristocrat_population_yandev_var value = 0.06 }
 				}
 				else = {
@@ -609,9 +609,9 @@ je_bpm_christian_or_democrat = {
 				}
 			}
 			else_if = {
-				limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.003 } }
+				limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.003 } }
 				if = {
-					limit = { pop_type_percent_country = { target = pop_type:clergymen value > 0.004 } }
+					limit = { pop_type_percent_country = { target = pop_type:aristocrats value > 0.004 } }
 					set_variable = { name = bpm_aristocrat_population_yandev_var value = 0.04 }
 				}
 				else = {

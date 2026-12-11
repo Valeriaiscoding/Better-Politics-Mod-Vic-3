@@ -169,10 +169,6 @@ REPLACE:amendment_chamber_of_procurators = {
 		}
 	}
 
-	on_deactivate = {
-		bpm_disable_elective_laws = yes
-	}
-
 	ai_will_revoke = {
 		always = no
 	}
@@ -209,16 +205,9 @@ REPLACE:amendment_chamber_of_gentleman_deputies = {
 
 	would_sponsor = {
 		OR = {
-			#is_interest_group_type = ig_landowners
-			is_interest_group_type = ig_industrialists
 			has_ideology = ideology:ideology_dop_authoritarian_democrat
 			has_ideology = ideology:ideology_dop_oligarch
-			has_ideology = ideology:ideology_cartist
 		}
-	}
-
-	on_deactivate = {
-		bpm_disable_elective_laws = yes
 	}
 
 	ai_will_revoke = {

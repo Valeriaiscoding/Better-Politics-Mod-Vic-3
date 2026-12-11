@@ -19,6 +19,7 @@
 
     disallowing_laws = {
         law_oligarchy
+		law_organic_regulation
     }
 
 	on_activate = {
@@ -162,6 +163,7 @@ law_supreme_legislature = {
 
     disallowing_laws = {
         law_autocracy
+		law_neo_absolutism
     }
 
 	on_activate = {
