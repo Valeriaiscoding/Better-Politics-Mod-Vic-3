@@ -1,0 +1,49 @@
+﻿REPLACE:transition_off_of_monarchy_law_effects = {
+	if = {
+		limit = {
+			c:JAP ?= this
+			any_scope_character = {
+				has_trait = special_character_japanese_emperor
+			}
+		}
+		every_scope_character = {
+			limit = {
+				has_trait = special_character_japanese_emperor
+			}
+			remove_trait = special_character_japanese_emperor
+			add_character_role = character_role_politician
+			if = {
+				limit = {
+					has_role = character_role_emperor_of_japan
+				}
+				remove_character_role = character_role_emperor_of_japan
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_journal_entry = je_meiji_restoration
+				}
+			}
+			remove_variable = emperor_var
+		}
+	}
+	if = {
+		limit = {
+			has_law = law_type:law_neo_absolutism
+		}
+		show_as_tooltip = {
+			deactivate_law = law_type:law_neo_absolutism
+		}
+		activate_law = law_type:law_autocracy
+	}
+	if = {
+		limit = {
+			has_law = law_type:law_bakufu
+		}
+		show_as_tooltip = {
+			deactivate_law = law_type:law_bakufu
+		}
+		activate_law = law_type:law_answers_to_legislature
+	}
+}

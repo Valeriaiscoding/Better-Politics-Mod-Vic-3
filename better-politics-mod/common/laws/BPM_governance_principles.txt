@@ -32,19 +32,6 @@ REPLACE:law_monarchy = {
 		country_legitimacy_ideological_incoherence_mult = 0.33
 	}
 	
-#	pop_support = {
-#		value = 0	
-#		add = {
-#			desc = "POP_ARISTOCRATS"
-#			if = {
-#				limit = { 
-#					is_pop_type = aristocrats
-#				}
-#				value = 0.33
-#			}
-#		}
-#	}
-	
 	ai_will_do = {
 		exists = ruler
 		ruler = {
@@ -295,6 +282,7 @@ REPLACE:law_presidential_republic = {
 	}
 
 	on_activate = {
+		transition_off_of_monarchy_effects = yes
 		if = {
 			limit = {
 				has_variable = fra_republic_counter
@@ -320,26 +308,6 @@ REPLACE:law_presidential_republic = {
 		country_legitimacy_ideological_incoherence_mult = 0.25
 		state_pop_pol_str_add = 0.1
 	}
-	
-#	pop_support = {
-#		value = 0
-#
-#		add = {
-#			desc = "POP_ANGRY_UNSTABLE"
-#			
-#			if = {
-#				limit = { 
-#					owner = { 
-#						var:bpm_political_stability <= 33	
-#					}
-#					NOT = { strata = upper }
-#				}
-#				add = {
-#					value = pop_radical_fraction
-#				}
-#			}
-#		}		
-#	}
 	
 	ai_will_do = {
 		exists = ruler
@@ -421,6 +389,7 @@ REPLACE:law_parliamentary_republic = {
 	}
 
 	on_activate = {
+		transition_off_of_monarchy_effects = yes
 		if = {
 			limit = {
 				has_variable = fra_republic_counter
@@ -514,6 +483,13 @@ REPLACE:law_theocracy = {
 	}
 
 	on_activate = {
+		transition_off_of_monarchy_effects = yes
+		if = {
+			limit = {
+				has_law = law_type:law_caesaropapism
+			}
+			activate_law = law_type:law_state_religion
+		}
 		if = {
 			limit = {
 				has_law = law_type:law_party_anti_reactionary
@@ -661,6 +637,7 @@ REPLACE:law_council_republic = {
 	}
 
 	on_activate = {
+		transition_off_of_monarchy_effects = yes
 		scripted_effect_parties_emergence = yes
 		if = {
 			limit = {
@@ -763,29 +740,11 @@ REPLACE:law_council_republic = {
 		country_bureaucrats_voting_power_add = 10
 				country_legitimacy_ideological_incoherence_mult = 0.25
 		state_pop_pol_str_add = 0.2
+		country_other_country_socialist_government_hostility_impact_add = 50
 		
 		country_institution_economy_max_investment_add = 2 
 	}
 	
-#	pop_support = {
-#		value = 0
-#
-#		add = {
-#			desc = "POP_ANGRY_UNSTABLE"
-#			
-#			if = {
-#				limit = { 
-#					owner = { 
-#						var:bpm_political_stability <= 33	
-#					}
-#					NOT = { strata = upper }
-#				}
-#				add = {
-#					value = pop_radical_fraction
-#				}
-#			}
-#		}		
-#	}
 	
 	ai_will_do = {
 		exists = ruler
