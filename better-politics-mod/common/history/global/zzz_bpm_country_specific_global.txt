@@ -709,25 +709,6 @@
 		activate_law = law_type:law_appointed_by_hos
 	}
 
-	c:CHL = {
-		ig:ig_landowners ?= {
-			bpm_remove_all_dop_ideologies = yes
-			add_ideology = ideology_dop_authoritarian_democrat
-		}
-		ig:ig_conservatives ?= {
-			bpm_remove_all_dop_ideologies = yes
-			add_ideology = ideology_dop_moderate_democrat
-		}
-		ig:ig_liberals ?= {
-			bpm_remove_all_dop_ideologies = yes
-			add_ideology = ideology_dop_radical_democrat
-		}
-		ig:ig_intelligentsia ?= {
-			bpm_remove_all_dop_ideologies = yes
-			add_ideology = ideology_dop_radical_democrat
-		}
-	}
-
 	c:MON = {
 		ig:ig_landowners = {
 			bpm_remove_all_gov_ideologies = yes

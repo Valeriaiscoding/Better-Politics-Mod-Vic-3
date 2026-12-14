@@ -349,6 +349,22 @@
 			bpm_remove_all_sta_ideologies = yes
 			add_ideology = ideology_sta_federated_state
 		}
+		
+		activate_law = law_type:law_advisory_body
+		every_interest_group = {
+			limit = {
+				OR = {
+					is_interest_group_type = ig_intelligentsia
+					is_interest_group_type = ig_liberals
+					is_interest_group_type = ig_radicals 
+				}
+			}
+			add_modifier = {
+				name = revolution_lost_ig
+				multiplier = 0.7
+				months = 171
+			}
+		}
 	}
 
 	every_country = {
