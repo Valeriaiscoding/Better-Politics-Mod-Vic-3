@@ -208,6 +208,7 @@ bpm_initialize_natlibs = {
 							country_has_primary_culture = cu:south_german
 							bpm_country_is_latin_american = yes
 							this = c:BIC
+							this = c:PHI
 						}
 					}
 				}
@@ -221,6 +222,7 @@ bpm_initialize_natlibs = {
 						OR ={ 
 							bpm_country_is_latin_american = yes
 							this = c:BIC
+							this = c:PHI
 						}
 					} 
 				}
@@ -236,6 +238,10 @@ bpm_initialize_natlibs = {
 							country_has_primary_culture = cu:south_german
 							country_has_primary_culture = cu:north_italian
 							country_has_primary_culture = cu:south_italian
+							AND = {
+								this = c:PHI
+								has_variable = je_philippines_main_ilustrado_button_happened
+							}
 						}
 					}
 				}
@@ -378,10 +384,17 @@ bpm_initialize_marlibs = {
 			}
 			if = {
 				limit = { 
-					OR = {
-						prev = c:USA
-						prev = c:BIC
+					prev = {
+						OR = {
+							this = c:USA
+							this = c:BIC
+							AND = {
+								this = c:PHI
+								has_variable = je_philippines_main_ilustrado_button_happened
+							}
+						}
 					}
+					
 				}
 				add_ideology = ideology_rel_secularist
 			}
@@ -426,8 +439,15 @@ bpm_initialize_marlibs = {
 				bpm_remove_all_wel_ideologies = yes
 				add_ideology = ideology_wel_public_welfare
 			}
-			bpm_remove_all_eco_ideologies = yes
-			add_ideology = ideology_eco_modernizer
+			if = {
+				limit = {
+					NOT = {
+						prev = c:PHI
+					}
+				}
+				bpm_remove_all_eco_ideologies = yes
+				add_ideology = ideology_eco_modernizer
+			}
 			bpm_reorder_ideologies = yes
 			set_interest_group_name = ig_moderate_liberals
 		}

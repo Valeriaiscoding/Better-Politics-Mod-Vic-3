@@ -208,4 +208,12 @@ bpm_setup_amendments_varlist = {
 		name = bpm_unrepealable_amendment_types
 		target = amendment_type:amendment_american_second_amendment
 	}
+	add_to_global_variable_list = {
+		name = bpm_unrepealable_amendment_types
+		target = amendment_type:amendment_electoral_clientelism
+	}
+	add_to_global_variable_list = {
+		name = bpm_unrepealable_amendment_types
+		target = amendment_type:amendment_tradition_of_free_elections
+	}
 }

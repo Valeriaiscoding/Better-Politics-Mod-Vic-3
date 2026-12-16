@@ -1,5 +1,186 @@
 ﻿namespace = devorismo
 
+# Devorismo - September Revolution
+devorismo.2 = {
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	dlc = dlc016
+
+	title = devorismo.2.t
+	desc = devorismo.2.d
+	flavor = devorismo.2.f
+
+    event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	trigger = {
+		# Triggered by Journal Entry
+	}
+
+	fire_only_once = yes
+
+	cancellation_trigger = {
+
+	}
+
+	immediate = {
+		set_variable = { name = portugal_revolution_month value = month }
+		random_political_movement = {
+			limit = {
+				OR = {
+					movement_is_socialist = yes
+					movement_is_liberal = yes
+				}
+				is_insurrectionary = yes
+			}
+			save_scope_as = relevant_movement
+		}
+		hidden_effect = {
+			ig:ig_liberals ?= {
+				set_variable = ig_to_take_power
+			}
+		}
+	}
+
+	option = {
+		name = devorismo.2.a
+		default_option = yes
+		hidden_effect = { # To immediately reduce revolution radicalism
+			set_immune_to_revolutions = yes
+			cancel_enactment = yes
+			start_enactment = law_type:law_wealth_voting
+		}
+		if = {
+			limit = {
+				any_interest_group = {
+					has_ideology = ideology:ideology_cartist
+					is_in_government = yes
+				}
+			}
+			random_interest_group ?= {
+				limit = {
+					has_ideology = ideology:ideology_cartist
+					is_in_government = yes
+				}
+				leader = {
+					exile_character_with_role_cleanup = yes
+				}
+			}
+			create_character = {
+				template = POR_antonio_bernardo_da_costa_cabral
+			}
+		}
+		capital = {
+			add_loyalists_in_state = {
+				value = medium_radicals
+			}
+		}
+		activate_law = law_type:law_wealth_voting
+		call_election = {
+			months = 2 # je_devorismo_election_months
+		}
+		show_as_tooltip = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					NOT = {
+						has_variable = ig_to_take_power
+					}
+				}
+				remove_ruling_interest_group = yes
+				add_modifier = {
+					name = modifier_revolution_defeated_light
+					months = 12
+					is_decaying = yes
+				}
+			}
+			every_interest_group = {
+				limit = {
+					has_variable = ig_to_take_power
+				}
+				if = {
+					limit = {
+						is_insurrectionary = yes
+					}
+					abandon_revolution = yes
+				}
+				if = {
+					limit = {
+						has_party = yes
+					}
+					party ?= {
+						set_ruling_party = yes
+					}
+				}
+				else = {
+					add_ruling_interest_group = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				is_involved_in_journal_entry = je_forest_of_bayonets
+			}
+			custom_tooltip = {
+				text = devorismo_2_forest_of_bayonets_tt
+				forest_of_bayonets_add_progress = { PROGRESS = 10 }
+			}
+		}
+		hidden_effect = {
+			scope:relevant_movement ?= {
+				if = {
+					limit = {
+						has_modifier = modifier_shuttered_camilos_club
+					}
+					remove_modifier = modifier_shuttered_camilos_club
+				}
+				if = {
+					limit = {
+						has_modifier = modifier_untouched_camilos_club
+					}
+					remove_modifier = modifier_untouched_camilos_club
+				}
+				if = {
+					limit = {
+						has_modifier = modifier_burning_of_the_treasury
+					}
+					remove_modifier = modifier_burning_of_the_treasury
+				}
+			}
+			after_revolution_technical_effect = yes
+		}
+	}
+
+	option = {
+		name = devorismo.2.b
+		random_civil_war = {
+			limit = {
+				political_movement ?= {
+					OR = {
+						movement_is_socialist = yes
+						movement_is_liberal = yes
+					}
+				}
+			}
+			add_civil_war_progress = revolution_advance_large
+		}
+		scope:relevant_movement ?= {
+			add_modifier = {
+				name = modifier_september_revolution_radicalism
+				days = short_modifier_time
+			}
+		}
+	}
+}
+
 # Devorismo - Lisbon Patriotic Society
 devorismo.3 = {
 	type = country_event
@@ -127,6 +308,7 @@ devorismo.3 = {
 		}
 	}
 }
+
 
 # Devorismo - Liberal Victory
 devorismo.6 = {
@@ -259,13 +441,13 @@ portugal_regeneration.1 = { # Regeneration Start
 		custom_tooltip = regeneration_begins_tt
 		ig:ig_industrialists = {
 			bpm_remove_all_eco_ideologies = yes
-			add_ideology = ideology_eco_modernizer
+			add_ideology = ideology_eco_interventionist
 			bpm_reorder_ideologies = yes
 		}
 		ig:ig_petty_bourgeoisie ?= {
 			add_ideology = ideology_regenerator
 			bpm_remove_all_eco_ideologies = yes
-			add_ideology = ideology_eco_interventionist
+			add_ideology = ideology_eco_modernizer
 			bpm_reorder_ideologies = yes
 		}
 	}
@@ -324,7 +506,6 @@ portugal_regeneration.2 = { # Regeneration Completed
 
 		ig:ig_petty_bourgeoisie = {
 			bpm_remove_all_eco_ideologies = yes
-			#add_ideology = ideology_eco_modernizer
 			bpm_reorder_ideologies = yes
 		}
 		ig:ig_industrialists = {
@@ -378,7 +559,6 @@ portugal_regeneration.2 = { # Regeneration Completed
 		}
 		ig:ig_petty_bourgeoisie = {
 			bpm_remove_all_eco_ideologies = yes
-			#add_ideology = ideology_eco_modernizer
 			bpm_reorder_ideologies = yes
 		}
 		ig:ig_industrialists = {
@@ -440,7 +620,6 @@ portugal_regeneration.3 = { # Regeneration Failed
 			}
 		}
 		ig:ig_petty_bourgeoisie = {
-			remove_ideology = ideology_eco_interventionist
 			bpm_remove_all_eco_ideologies = yes
 			bpm_reorder_ideologies = yes
 		}

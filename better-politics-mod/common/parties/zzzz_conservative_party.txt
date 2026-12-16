@@ -1401,7 +1401,7 @@ REPLACE:conservative_party = {
 		}
 		# BIC
 		else_if = {
-			limit = { owner = { owner = c:BIC } }
+			limit = { owner = c:BIC }
 			if = {
 				limit = {
 					owner = {

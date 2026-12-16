@@ -434,6 +434,10 @@
 		
 	}
 
+	c:PHI = {
+		
+	}
+
 	c:RUS = {
 		# Both Zapadniks and Slavophiles were anti-serfdom.
 		ig:ig_reactionaries ?= {

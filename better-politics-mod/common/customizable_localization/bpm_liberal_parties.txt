@@ -519,13 +519,30 @@ por_liberal_party_name = {
 	
 	text = {
 		trigger = {
-			game_date < 1851.1.1
 			OR = { 
 				has_law = law_type:law_monarchy 
 				has_law = law_type:law_theocracy
 			}
+			has_law = law_type:law_oligarchy
+			ruler ?= {
+				has_template = POR_maria_ii_de_braganca
+			}
 		}
-		localization_key = party_por_september
+		localization_key = party_vintista_party
+	}
+
+	text = {
+		trigger = {
+			c:POR ?= this
+			has_law = law_type:law_monarchy
+			NOT = {
+				has_law = law_type:law_oligarchy
+			}
+			ruler ?= {
+				has_template = POR_maria_ii_de_braganca
+			}
+		}
+		localization_key = party_month_of_revolution
 	}
 	text = {
 		trigger = {
@@ -534,6 +551,11 @@ por_liberal_party_name = {
 			OR = { 
 				has_law = law_type:law_monarchy 
 				has_law = law_type:law_theocracy
+			}
+			ruler ?= {
+				NOT = {
+					has_template = POR_maria_ii_de_braganca
+				}
 			}
 		}
 		localization_key = party_por_historic

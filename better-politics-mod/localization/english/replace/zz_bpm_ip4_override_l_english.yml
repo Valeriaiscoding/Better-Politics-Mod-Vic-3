@@ -1,0 +1,2 @@
+﻿l_english:
+    no_cartist_in_government_tt: "The [SCOPE.gsInterestGroup('cartist_ig').GetName] are #b not#! [concept_in_government]"
