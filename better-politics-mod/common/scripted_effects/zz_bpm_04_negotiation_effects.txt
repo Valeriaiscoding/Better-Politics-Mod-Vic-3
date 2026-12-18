@@ -1,0 +1,46 @@
+﻿REPLACE:improve_law_stance = {
+	if = {
+        limit = {
+            is_player = yes
+        }
+        bpm_ig_increase_law_enactment_approval_medium = yes
+    }
+    else = {
+        if = { #neutral
+            limit = {
+                law_enactment_stance = {
+                    law = owner.currently_enacting_law.type
+                    value >= neutral
+                }
+            }
+            custom_tooltip = {
+                text = NEGOTIATE_LAW_SUCCESS_CHANCE_INCREASE_TT
+                improve_stance = 1
+            }
+        }
+        else_if = {
+            limit = {
+                law_enactment_stance = {
+                    law = owner.currently_enacting_law.type
+                    value = strongly_disapprove
+                }
+            }
+            custom_tooltip = {
+                text = NEGOTIATE_LAW_STALL_CHANCE_DECREASE_TT
+                improve_stance = 2
+            }
+        }
+        else_if = {
+            limit = {
+                law_enactment_stance = {
+                    law = owner.currently_enacting_law.type
+                    value = disapprove
+                }
+            }
+            custom_tooltip = {
+                text = NEGOTIATE_LAW_STALL_CHANCE_DECREASE_TT
+                improve_stance = 1
+            }
+        }
+    }
+}
