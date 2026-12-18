@@ -1,0 +1,63 @@
+﻿REPLACE:liberalism_scale_country_value = {
+	value = 0
+	# Bureaucrats law
+	if = {
+		limit = {
+			has_law_or_variant = law_type:law_elected_bureaucrats
+		}
+		add = 2
+	}
+	# Suffrage Law
+	if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_universal_suffrage
+				has_law_or_variant = law_type:law_labour_suffrage
+			}
+		}
+		add = 4
+	}
+	else_if = {
+		limit = {
+			has_law_or_variant = law_type:law_census_voting
+		}
+		add = 3
+	}
+	else_if = {
+		limit = {
+			OR = {
+                has_law_or_variant = law_type:law_wealth_voting
+                has_law_or_variant = law_type:law_organic_democracy
+            }
+		}
+		add = 2
+	}
+	else_if = {
+		limit = {
+			country_has_voting_franchise = yes
+		}
+		add = 1
+	}
+	# Women's Rights
+	if = {
+		limit = {
+			has_law_or_variant = law_type:law_womens_suffrage
+		}
+		add = 1
+	}
+	
+    if = {
+        limit = {
+            has_law_or_variant = law_type:law_advisory_body
+        }
+        subtract = 2
+    }
+    if = {
+        limit = {
+            has_law = law_type:law_party_single
+        }
+        subtract = 1
+    }
+    min = 0
+	multiply = prestige
+}
