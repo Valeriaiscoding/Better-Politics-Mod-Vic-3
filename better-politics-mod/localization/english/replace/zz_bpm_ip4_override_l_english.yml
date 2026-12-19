@@ -1,2 +1,3 @@
 ﻿l_english:
     no_cartist_in_government_tt: "The [SCOPE.gsInterestGroup('cartist_ig').GetName] are #b not#! [concept_in_government]"
+    any_government_ig_wants_dictatorship_tt: "A [concept_powerful] [concept_interest_group] [concept_in_government] supports the Enactment of [GetLawType('law_autocracy').GetName], [GetLawType('law_technocracy').GetName], or [GetLawType('law_military_junta').GetName]"

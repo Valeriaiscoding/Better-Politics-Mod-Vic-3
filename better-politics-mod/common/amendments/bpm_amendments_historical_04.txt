@@ -23,8 +23,8 @@
 	would_sponsor = {
 		ROOT = {
 			OR = {
-				is_interest_group_type = ig_rural_folk
-				is_interest_group_type = ig_petty_bourgeoisie
+				bpm_ig_is_peasant = yes
+				is_interest_group_type = ig_conservatives
 				AND = {
 					exists = scope:approval
 					scope:approval > 0
@@ -33,6 +33,15 @@
 		}
 	}
 
+	on_activate = {
+		second_amendment_add_obsessions_effect = yes
+	}
+
+	on_deactivate = {
+		second_amendment_remove_obsessions_effect = yes
+	}
+
+
 	ai_will_revoke = {
 		country_has_voting_franchise = no
 	}
@@ -40,6 +49,8 @@
 	can_repeal = {
 		legitimacy >= legitimacy_to_repeal_amendment
 	}
+
+	amendment_activism_multiplier = 0.25
 }
 
 REPLACE:amendment_american_fugitive_slaves_act = {
@@ -91,6 +102,8 @@ REPLACE:amendment_american_fugitive_slaves_act = {
 	can_repeal = {
 		legitimacy >= legitimacy_to_repeal_amendment
 	}
+
+	amendment_activism_multiplier = 0.75
 }
 
 REPLACE:amendment_200_franc_suffrage = {
@@ -115,6 +128,8 @@ REPLACE:amendment_200_franc_suffrage = {
 
 	would_sponsor = {
 		OR = {
+			has_ideology = ideology_dop_oligarch
+			has_ideology = ideology_dop_authoritarian_democrat
 			is_interest_group_type = ig_landowners
 			is_interest_group_type = ig_industrialists
 		}
@@ -125,6 +140,8 @@ REPLACE:amendment_200_franc_suffrage = {
 			any_interest_group = {
 				is_in_government = yes
 				OR = {
+					has_ideology = ideology_dop_oligarch
+					has_ideology = ideology_dop_authoritarian_democrat
 					is_interest_group_type = ig_landowners
 					is_interest_group_type = ig_industrialists
 				}
@@ -135,6 +152,8 @@ REPLACE:amendment_200_franc_suffrage = {
 	can_repeal = {
 		legitimacy >= legitimacy_to_repeal_amendment
 	}
+
+	amendment_activism_multiplier = 0.75
 }
 
 REPLACE:amendment_chamber_of_procurators = {
@@ -147,7 +166,6 @@ REPLACE:amendment_chamber_of_procurators = {
 
 	modifier = {
 		country_legitimacy_govt_total_votes_add = 40
-		country_legitimacy_govt_total_clout_add = -40
 		country_aristocrats_voting_power_add = 50
 		country_officers_voting_power_add = 10
 		country_clergymen_voting_power_add = 10
@@ -176,6 +194,8 @@ REPLACE:amendment_chamber_of_procurators = {
 	can_repeal = {
 		legitimacy >= legitimacy_to_repeal_amendment
 	}
+
+	amendment_activism_multiplier = 0.5
 }
 
 REPLACE:amendment_chamber_of_gentleman_deputies = {
@@ -188,7 +208,6 @@ REPLACE:amendment_chamber_of_gentleman_deputies = {
 
 	modifier = {
 		country_legitimacy_govt_total_votes_add = 40
-		country_legitimacy_govt_total_clout_add = -40
 		country_aristocrats_voting_power_add = 50
 		country_officers_voting_power_add = 10
 		country_clergymen_voting_power_add = 10
@@ -217,6 +236,8 @@ REPLACE:amendment_chamber_of_gentleman_deputies = {
 	can_repeal = {
 		legitimacy >= legitimacy_to_repeal_amendment
 	}
+
+	amendment_activism_multiplier = 0.5
 }
 
 REPLACE:amendment_haiti_polish_naturalization = {
@@ -255,6 +276,8 @@ REPLACE:amendment_haiti_polish_naturalization = {
 	can_repeal = {
 		legitimacy >= legitimacy_to_repeal_amendment
 	}
+
+	amendment_activism_multiplier = 0.25
 }
 
 REPLACE:amendment_racialized_subjecthood = {
@@ -272,7 +295,7 @@ REPLACE:amendment_racialized_subjecthood = {
 	}
 
 	possible = {
-		has_law = law_type:law_colonial_administration
+		is_colonial_or_company = yes
 	}
 
 	would_sponsor = {
@@ -291,10 +314,10 @@ REPLACE:amendment_racialized_subjecthood = {
 	}
 
 	can_repeal = { # For the tooltip
-		NOT = {
-			has_law = law_type:law_colonial_administration
-		}
+		is_colonial_or_company = no
 	}
+
+	amendment_activism_multiplier = 0.5
 }
 
 REPLACE:amendment_geheime_staatskonferenz = {
@@ -340,6 +363,8 @@ REPLACE:amendment_geheime_staatskonferenz = {
 			}
 		}
 	}
+
+	amendment_activism_multiplier = 0.5
 }
 
 REPLACE:amendment_electoral_clientelism = {
@@ -399,6 +424,8 @@ REPLACE:amendment_electoral_clientelism = {
 			}
 		}
 	}
+
+	amendment_activism_multiplier = 0.5
 }
 
 REPLACE:amendment_tradition_of_free_elections = {
@@ -488,4 +515,6 @@ REPLACE:amendment_tradition_of_free_elections = {
 			scope:approval > 0
 		}
 	}
+
+	amendment_activism_multiplier = 0.25
 }
