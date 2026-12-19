@@ -747,33 +747,46 @@
 				has_global_variable = global_rerum_novarum_issued_var
 				has_technology_researched = anarchism # Trade Federations
 			}
-			if = { # Countries with a strong middle class (Shopkeepers, Farmers) (To show orientation towards them)
-				limit = {
-					has_variable = bpm_shopkeeper_population_yandev_var
-				}
-				subtract = {
-					value = ROOT.var:bpm_shopkeeper_population_yandev_var
-					multiply = 0.5
-				}
-				subtract = {
-					value = ROOT.var:bpm_farmer_population_yandev_var
-					multiply = 0.33
-				}
+			# Countries with a strong middle class (Shopkeepers, Farmers) (To show orientation towards them)
+			subtract = {
+				value = "ROOT.pop_type_percent_country(pop_type:shopkeepers)"
+				max = 0.05
+				multiply = 5
 			}
-			if = { # Countries with a strong lower class (Labourers, Machinists) were also a bit more progressive.
+			subtract = {
+				value = "ROOT.pop_type_percent_country(pop_type:farmers)"
+				max = 0.1
+				multiply = 3.3
+			}
+
+			# Countries with a strong lower class (Labourers, Machinists) were also a bit more progressive.
+			
+			if = {
 				limit = {
-					OR = {
-						has_variable = bpm_laborer_population_yandev_var
-						has_variable = bpm_machinist_population_yandev_var
+					ROOT = {
+						pop_type_percent_country = {
+							target = pop_type:laborers
+							value > 0.1
+						}
+					}
+					add = {
+						value = "ROOT.pop_type_percent_country(pop_type:laborers)"
+						multiply = 2.5 # 0.05 - Counter-balance for the 'reactionary' shopkeepers and farmers!
 					}
 				}
-				add = {
-					value = ROOT.var:bpm_laborer_population_yandev_var
-					multiply = 0.25 # 0.05 - Counter-balance for the 'reactionary' shopkeepers and farmers!
-				}
-				add = {
-					value = ROOT.var:bpm_machinist_population_yandev_var
-					multiply = 0.33 # 0.20 - Counter-balance for the 'reactionary' shopkeepers and farmers!
+			}
+			if = {
+				limit = {
+					ROOT = {
+						pop_type_percent_country = {
+							target = pop_type:machinists
+							value > 0.05
+						}
+					}
+					add = {
+						value = "ROOT.pop_type_percent_country(pop_type:machinists)"
+						multiply = 3.3 # 0.20 - Counter-balance for the 'reactionary' shopkeepers and farmers!
+					}
 				}
 			}
 		}
@@ -788,11 +801,14 @@ bpm_je_christian_democrat_economy_rate = { # bpm_country_fraction_below_expected
 		
 		if = {
 			limit = {
-				has_variable = bpm_laborer_population_yandev_var
+				pop_type_percent_country = {
+					target = pop_type:laborers
+					value > 0.1
+				}
 			}
 			add = {
-				value = ROOT.var:bpm_laborer_population_yandev_var
-				multiply = 0.125 # 0.05 - Counter-balance for the 'reactionary' shopkeepers and farmers!
+				value = "ROOT.pop_type_percent_country(pop_type:laborers)"
+				multiply = 1.25 # 0.05 - Counter-balance for the 'reactionary' shopkeepers and farmers!
 			}
 			add = {
 				value = bpm_proletarian_popularity # 0.05%
@@ -1461,31 +1477,26 @@ bpm_je_christian_democrat_economy_rate = { # bpm_country_fraction_below_expected
 	add = { # Countries with a proper, conservative and strong middle-class had Christdems more reactionary anti-capitalist, populist etc. (Poland, Austria)
 		desc = "BPM_VALUE_FROM_MIDDLE_CLASS_LANDOWNER_POPULATION"
 
-		if = { # Countries with a strong middle class (Shopkeepers, Farmers) (To show orientation towards them)
-			limit = {
-				OR = {
-					has_variable = bpm_shopkeeper_population_yandev_var
-					has_variable = bpm_farmer_population_yandev_var
-					has_variable = bpm_clergymen_population_yandev_var
-					has_variable = bpm_aristocrat_population_yandev_var
-				}
-			}
-			subtract = {
-				value = ROOT.var:bpm_shopkeeper_population_yandev_var
-				multiply = 2
-			}
-			subtract = {
-				value = ROOT.var:bpm_farmer_population_yandev_var
-				multiply = 1.33
-			}
-			subtract = {
-				value = ROOT.var:bpm_clergymen_population_yandev_var
-				multiply = 1.66
-			}
-			subtract = {
-				value = ROOT.var:bpm_aristocrat_population_yandev_var
-				multiply = 4.44
-			}
+		subtract = {
+			value = "ROOT.pop_type_percent_country(pop_type:shopkeepers)"
+			max = 0.05
+			multiply = 20
+		}
+		subtract = {
+			value = "ROOT.pop_type_percent_country(pop_type:farmers)"
+			max = 0.1
+			multiply = 13.3
+			max = 1.33
+		}
+		subtract = {
+			value = "ROOT.pop_type_percent_country(pop_type:clergymen)"
+			max = 0.1
+			multiply = 16.6
+		}
+		subtract = {
+			value = "ROOT.pop_type_percent_country(pop_type:aristocrats)"
+			max = 0.01
+			multiply = 44.4
 		}
 		every_interest_group = {
 			limit = {

@@ -31,32 +31,33 @@
 				desc = "BPM_INDEPENDENCE_FROM_STATE_RELIGION"
 				value = 0.05
 			}
-			else = {
-				limit = {
-					owner = {
-						country_has_state_religion = rel:catholic
-						OR = {
-							has_law = law_type:law_freedom_of_conscience
-							has_law_or_variant = law_type:law_total_separation
-						}
+		}
+
+		progress_condition = {
+			limit = {
+				owner = {
+					country_has_state_religion = rel:catholic
+					OR = {
+						has_law_or_variant = law_type:law_freedom_of_conscience
+						has_law_or_variant = law_type:law_total_separation
 					}
 				}
-				add = {
-					desc = "BPM_INDEPENDENCE_FROM_SEPARATION_OF_CHURCH"
-					value = 0.033
+			}
+			add = {
+				desc = "BPM_INDEPENDENCE_FROM_SEPARATION_OF_CHURCH"
+				value = 0.033
+			}
+		}
+
+		progress_condition = {
+			limit = {
+				owner = {
+					has_law_or_variant = law_type:law_state_atheism
 				}
-				else = {
-					limit = {
-						owner = {
-							country_has_state_religion = rel:catholic
-							has_law = law_type:law_state_atheism
-						}
-					}
-					add = {
-						desc = "BPM_INDEPENDENCE_FROM_STATE_ATHEISM"
-						value = 0.025
-					}
-				}
+			}
+			add = {
+				desc = "BPM_INDEPENDENCE_FROM_STATE_ATHEISM"
+				value = 0.025
 			}
 		}
 

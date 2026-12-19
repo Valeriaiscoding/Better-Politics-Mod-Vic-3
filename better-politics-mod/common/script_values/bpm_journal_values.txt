@@ -616,24 +616,18 @@ bpm_je_syndicalism_rate = {
 		multiply = 0.005
 	}
 
-	# Laborer population yandev
-	if = {
-		limit = { has_variable = bpm_laborer_population_yandev_var }
-		add = {
-			desc = "BPM_VALUE_FROM_LABORER_POPULATION"
-			value = var:bpm_laborer_population_yandev_var
-			multiply = 0.05
-		}
+	# Laborer population
+	add = {
+		desc = "BPM_VALUE_FROM_LABORER_POPULATION"
+		value = "ROOT.pop_type_percent_country(pop_type:laborers)"
+		multiply = 0.5
 	}
 
-	# Machinist population yandev
-	if = {
-		limit = { has_variable = bpm_machinist_population_yandev_var }
-		add = {
-			desc = "BPM_VALUE_FROM_MACHINIST_POPULATION"
-			value = var:bpm_machinist_population_yandev_var
-			multiply = 0.2
-		}
+	# Machinist population
+	add = {
+		desc = "BPM_VALUE_FROM_MACHINIST_POPULATION"
+		value = "ROOT.pop_type_percent_country(pop_type:machinists)"
+		multiply = 2
 	}
 
 	# Laborer radicals yandev

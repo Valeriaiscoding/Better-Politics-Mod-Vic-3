@@ -96,62 +96,6 @@ bpm_cache_country_variables_monthly_effect = {
 			}
 		}
 
-		# Laborer population yandev
-		set_variable = {
-			name = bpm_laborer_population_yandev_var
-			value = 0
-		}
-		if = {
-			limit = { pop_type_percent_country = { target = pop_type:laborers value > 0.3 } }
-			if = {
-				limit = { pop_type_percent_country = { target = pop_type:laborers value > 0.5 } }
-				set_variable = { name = bpm_laborer_population_yandev_var value = 5 }
-			}
-			else_if = {
-				limit = { pop_type_percent_country = { target = pop_type:laborers value > 0.4 } }
-				set_variable = { name = bpm_laborer_population_yandev_var value = 4 }
-			}
-			else = {
-				set_variable = { name = bpm_laborer_population_yandev_var value = 3 }
-			}
-		}
-		else = {
-			if = {
-				limit = { pop_type_percent_country = { target = pop_type:laborers value > 0.2 } }
-				set_variable = { name = bpm_laborer_population_yandev_var value = 2 }
-			}
-			else_if = {
-				limit = { pop_type_percent_country = { target = pop_type:laborers value > 0.1 } }
-				set_variable = { name = bpm_laborer_population_yandev_var value = 1 }
-			}
-		}
-
-		# Machinist population yandev
-		set_variable = {
-			name = bpm_machinist_population_yandev_var
-			value = 0
-		}
-		if = {
-			limit = { pop_type_percent_country = { target = pop_type:machinists value > 0.2 } }
-			if = {
-				limit = { pop_type_percent_country = { target = pop_type:machinists value > 0.3 } }
-				set_variable = { name = bpm_machinist_population_yandev_var value = 3 }
-			}
-			else = {
-				set_variable = { name = bpm_machinist_population_yandev_var value = 2 }
-			}
-		}
-		else = {
-			if = {
-				limit = { pop_type_percent_country = { target = pop_type:machinists value > 0.1 } }
-				set_variable = { name = bpm_machinist_population_yandev_var value = 1 }
-			}
-			else_if = {
-				limit = { pop_type_percent_country = { target = pop_type:machinists value > 0.05 } }
-				set_variable = { name = bpm_machinist_population_yandev_var value = 0.5 }
-			}
-		}
-
 		# Laborer radicals yandev
 		set_variable = {
 			name = bpm_laborer_radicals_yandev_var
