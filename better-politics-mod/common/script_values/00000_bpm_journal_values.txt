@@ -52,6 +52,9 @@
 				limit = {
 					OR = {
 						is_political_movement_type = movement_bonapartist
+						is_political_movement_type = movement_german_national
+						is_political_movement_type = movement_italian_national
+						is_political_movement_type = movement_yugoslav_national
 					}
 				}
 				add = {
@@ -75,7 +78,7 @@
 				limit = {
 					has_ideology = ideology:ideology_rel_secularist # Notably Liberals, Agrarian Populists.
 				}
-				add = {
+				subtract = {
 					value = ig_clout
 					multiply = 1.05
 				}
@@ -84,7 +87,7 @@
 				limit = {
 					has_ideology = ideology:ideology_rel_radical_secularist # Notably Radical Liberals and all Socialists
 				}
-				add = {
+				subtract = {
 					value = ig_clout
 					multiply = 1.33
 				}
